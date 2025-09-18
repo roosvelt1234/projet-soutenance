@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Modifier le poste</h2>
+    <a href="{% url 'gestion_postes' %}" class="btn btn-secondary">
+        <i class="fas fa-arrow-left me-2"></i>Retour à la liste
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h4>Modification de "{{ poste.intitule_poste }}"</h4>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            
+            <!-- Afficher les erreurs générales du formulaire -->
+            {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                {% for error in form.non_field_errors %}
+                    {{ error }}
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            <div class="form-section mb-4">
+                <h5>Unité de travail</h5>
+                <div class="mb-3">
+                    {{ form.unite_travail }}
+                    {% if form.unite_travail.errors %}
+                    <div class="text-danger">
+                        {% for error in form.unite_travail.errors %}
+                            <small>{{ error }}</small>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="form-section mb-4">
+                <h5>Intitulé du poste</h5>
+                <div class="mb-3">
+                    {{ form.intitule_poste }}
+                    {% if form.intitule_poste.errors %}
+                    <div class="text-danger">
+                        {% for error in form.intitule_poste.errors %}
+                            <small>{{ error }}</small>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="form-section mb-4">
+                <h5>Activités du poste</h5>
+                <div class="mb-3">
+                    {{ form.activites_poste }}
+                    {% if form.activites_poste.errors %}
+                    <div class="text-danger">
+                        {% for error in form.activites_poste.errors %}
+                            <small>{{ error }}</small>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="form-section mb-4">
+                <h5>Exigences du poste</h5>
+                
+                <div class="mb-3">
+                    <label class="form-label fst-italic">Domaine de formation</label>
+                    {{ form.domaine_formation }}
+                    {% if form.domaine_formation.errors %}
+                    <div class="text-danger">
+                        {% for error in form.domaine_formation.errors %}
+                            <small>{{ error }}</small>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label fst-italic">Diplôme minimum demandé</label>
+                    {{ form.diplome_minimum }}
+                    {% if form.diplome_minimum.errors %}
+                    <div class="text-danger">
+                        {% for error in form.diplome_minimum.errors %}
+                            <small>{{ error }}</small>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label fst-italic">Expérience requise</label>
+                    {{ form.experience_requise }}
+                    {% if form.experience_requise.errors %}
+                    <div class="text-danger">
+                        {% for error in form.experience_requise.errors %}
+                            <small>{{ error }}</small>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label fst-italic">Qualités attendues</label>
+                    {{ form.qualites_attendues }}
+                    {% if form.qualites_attendues.errors %}
+                    <div class="text-danger">
+                        {% for error in form.qualites_attendues.errors %}
+                            <small>{{ error }}</small>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label fst-italic">Effectif demandé</label>
+                    {{ form.effectif_demande }}
+                    {% if form.effectif_demande.errors %}
+                    <div class="text-danger">
+                        {% for error in form.effectif_demande.errors %}
+                            <small>{{ error }}</small>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <div class="form-check">
+                    {{ form.est_actif }}
+                    <label class="form-check-label" for="{{ form.est_actif.id_for_label }}">
+                        Poste actif
+                    </label>
+                </div>
+                {% if form.est_actif.errors %}
+                <div class="text-danger">
+                    {% for error in form.est_actif.errors %}
+                        <small>{{ error }}</small>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="d-flex justify-content-between mt-4">
+                <a href="{% url 'gestion_postes' %}" class="btn btn-secondary">Annuler</a>
+                <button type="submit" class="btn btn-primary">Enregistrer les modifications</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    $(document).ready(function() {
+        // Ajouter des classes Bootstrap aux champs de formulaire
+        $('input, select, textarea').addClass('form-control');
+        $('input[type="checkbox"]').removeClass('form-control').addClass('form-check-input');
+        
+        // Ajuster la hauteur des textareas
+        $('textarea').css('min-height', '100px');
+    });
+</script>
+{% endblock %}

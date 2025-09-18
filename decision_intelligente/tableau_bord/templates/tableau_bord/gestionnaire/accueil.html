@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Tableau de bord - Gestionnaire</h2>
+    </div>
+
+    <!-- Cartes de statistiques dynamiques -->
+    <div class="row mt-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Personnel</h5>
+                    <p class="card-text">{{ total_personnel }} employés</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Postes</h5>
+                    <p class="card-text">{{ total_postes }} postes</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-warning mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">En attente</h5>
+                    <p class="card-text">{{ operations_attente }} opérations</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-info mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Statut</h5>
+                    <p class="card-text">{{ operations_approuvees }} ✓ / {{ operations_rejetees }} ✗</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Actions disponibles -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">Actions disponibles</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="list-group">
+                                <a href="{% url 'gestion_utilisateurs_gestionnaire' %}" class="list-group-item list-group-item-action">
+                                    <i class="fas fa-users me-2"></i>Gérer les utilisateurs
+                                </a>
+                                <a href="{% url 'gestion_postes_gestionnaire' %}" class="list-group-item list-group-item-action">
+                                    <i class="fas fa-briefcase me-2"></i>Gérer les postes
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="list-group">
+                                <a href="{% url 'historique_operations_gestionnaire' %}" class="list-group-item list-group-item-action">
+                                    <i class="fas fa-history me-2"></i>Historique des opérations
+                                </a>
+                                <a href="{% url 'profil_gestionnaire' %}" class="list-group-item list-group-item-action">
+                                    <i class="fas fa-user me-2"></i>Mon profil
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Opérations récentes -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">Opérations récentes</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Les opérations que vous effectuez nécessitent une validation par le superviseur.
+                    </div>
+                    
+                    {% if operations_recentes %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Date</th>
+                                    <th>Statut</th>
+                                    <th>Détails</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for operation in operations_recentes %}
+                                <tr>
+                                    <td>{{ operation.get_type_operation_display }}</td>
+                                    <td>{{ operation.date_creation|date:"d/m/Y H:i" }}</td>
+                                    <td>
+                                        <span class="badge bg-{% if operation.statut == 'approuve' %}success{% elif operation.statut == 'rejete' %}danger{% else %}warning{% endif %}">
+                                            {{ operation.get_statut_display }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <a href="{% url 'detail_operation_gestionnaire' operation.id %}" class="btn btn-sm btn-outline-info">
+                                            Voir détails
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-3">
+                        <i class="fas fa-tasks fa-3x text-muted mb-3"></i>
+                        <p class="text-muted">Aucune opération récente</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript pour le rafraîchissement automatique -->
+<script>
+// Rafraîchissement automatique toutes les 30 secondes
+setTimeout(function() {
+    window.location.reload();
+}, 30000);
+
+// Ou utiliser AJAX pour un rafraîchissement partiel (plus avancé)
+/*
+function refreshStats() {
+    fetch('/api/gestionnaire/stats/')
+        .then(response => response.json())
+        .then(data => {
+            document.querySelector('.bg-primary .card-text').textContent = data.total_personnel + ' employés';
+            document.querySelector('.bg-success .card-text').textContent = data.total_postes + ' postes';
+            document.querySelector('.bg-warning .card-text').textContent = data.operations_attente + ' opérations';
+            document.querySelector('.bg-info .card-text').textContent = data.operations_approuvees + ' ✓ / ' + data.operations_rejetees + ' ✗';
+        });
+}
+setInterval(refreshStats, 10000);
+*/
+</script>
+{% endblock %}

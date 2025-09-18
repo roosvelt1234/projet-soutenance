@@ -1,0 +1,547 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Paramètres du Superviseur - SIAD{% endblock %}
+
+{% block extra_css %}
+<style>
+    :root {
+        --primary: #1976d2;
+        --primary-dark: #1565c0;
+        --secondary: #f8fafd;
+        --text-primary: #2c3e50;
+        --text-secondary: #7f8c8d;
+        --success: #27ae60;
+        --danger: #e74c3c;
+        --warning: #f39c12;
+        --info: #3498db;
+        --light: #ecf0f1;
+        --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --purple: #9c27b0;
+    }
+    
+    .settings-header {
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        color: white;
+        border-radius: 0 0 25px 25px;
+        padding: 30px 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .settings-card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: var(--card-shadow);
+        margin-bottom: 15px;
+        transition: transform 0.2s;
+    }
+    
+    .settings-card:hover {
+        transform: translateY(-3px);
+    }
+    
+    .settings-item {
+        padding: 15px;
+        border-radius: 12px;
+        margin-bottom: 10px;
+        background-color: white;
+        box-shadow: var(--card-shadow);
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    
+    .settings-item:hover {
+        background-color: #f8f9fa;
+    }
+    
+    .settings-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+    }
+    
+    .section-title {
+        font-size: 16px;
+        font-weight: bold;
+        color: var(--text-primary);
+        margin: 20px 0 10px 0;
+        padding-left: 10px;
+        border-left: 4px solid var(--primary);
+    }
+    
+    .security-banner {
+        background: linear-gradient(135deg, #e8f5e9, #e3f2fd);
+        border: 1px solid #c8e6c9;
+        border-radius: 15px;
+        padding: 16px;
+    }
+    
+    .back-button {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 500;
+    }
+    
+    .back-button:hover {
+        color: var(--primary-dark);
+    }
+    
+    .profile-img {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background-color: #e3f2fd;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 3px solid #bbdefb;
+        margin: 0 auto 20px auto;
+    }
+    
+    .info-row {
+        display: flex;
+        margin-bottom: 15px;
+        align-items: flex-start;
+    }
+    
+    .info-icon {
+        color: var(--primary);
+        font-size: 24px;
+        margin-right: 15px;
+        min-width: 24px;
+    }
+    
+    .info-content {
+        flex: 1;
+    }
+    
+    .info-label {
+        font-size: 14px;
+        color: var(--text-secondary);
+        margin-bottom: 4px;
+    }
+    
+    .info-value {
+        font-size: 16px;
+        font-weight: 500;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Settings Header -->
+<div class="settings-header text-center position-relative">
+    <a href="{% url 'tableau_de_bord_superviseur' %}" class="back-button position-absolute start-0 top-0 m-3">
+        <i class="fas fa-arrow-left me-1"></i> Retour au tableau de bord
+    </a>
+    <i class="fas fa-cogs fa-3x mb-3"></i>
+    <h2 class="mb-1">Paramètres du Superviseur</h2>
+    <p class="mb-0">Configuration du système et gestion d'équipe</p>
+</div>
+
+<div class="container mt-4">
+    <!-- Compte Section -->
+    <h5 class="section-title">Compte</h5>
+    <div class="settings-item d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#profileModal">
+        <div class="settings-icon bg-primary bg-opacity-25 text-primary">
+            <i class="fas fa-user"></i>
+        </div>
+        <div class="flex-grow-1">
+            <h6 class="mb-1">Mon Profil</h6>
+            <p class="mb-0 text-muted small">Consulter vos informations personnelles</p>
+        </div>
+        <div class="text-muted">
+            <i class="fas fa-chevron-right"></i>
+        </div>
+    </div>
+
+    <div class="settings-item d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#securityModal">
+        <div class="settings-icon bg-success bg-opacity-25 text-success">
+            <i class="fas fa-lock"></i>
+        </div>
+        <div class="flex-grow-1">
+            <h6 class="mb-1">Sécurité</h6>
+            <p class="mb-0 text-muted small">Mot de passe et authentification</p>
+        </div>
+        <div class="text-muted">
+            <i class="fas fa-chevron-right"></i>
+        </div>
+    </div>
+
+    <!-- Section Superviseur -->
+    <h5 class="section-title">Gestion d'Équipe</h5>
+    
+    <div class="settings-item d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#teamModal">
+        <div class="settings-icon bg-info bg-opacity-25 text-info">
+            <i class="fas fa-users"></i>
+        </div>
+        <div class="flex-grow-1">
+            <h6 class="mb-1">Gestion des équipes</h6>
+            <p class="mb-0 text-muted small">Créer et modifier les équipes</p>
+        </div>
+        <div class="text-muted">
+            <i class="fas fa-chevron-right"></i>
+        </div>
+    </div>
+
+    <div class="settings-item d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#permissionsModal">
+        <div class="settings-icon bg-warning bg-opacity-25 text-warning">
+            <i class="fas fa-user-shield"></i>
+        </div>
+        <div class="flex-grow-1">
+            <h6 class="mb-1">Permissions</h6>
+            <p class="mb-0 text-muted small">Gérer les droits d'accès</p>
+        </div>
+        <div class="text-muted">
+            <i class="fas fa-chevron-right"></i>
+        </div>
+    </div>
+
+    <!-- Application Section -->
+    <h5 class="section-title">Application</h5>
+    <div class="settings-item d-flex align-items-center">
+        <div class="settings-icon bg-warning bg-opacity-25 text-warning">
+            <i class="fas fa-bell"></i>
+        </div>
+        <div class="flex-grow-1">
+            <h6 class="mb-1">Notifications</h6>
+            <p class="mb-0 text-muted small">Gérer les alertes et notifications</p>
+        </div>
+        <div class="form-check form-switch ms-3">
+            <input class="form-check-input" type="checkbox" id="notificationsSwitch" {% if user.profile.email_notifications %}checked{% endif %}>
+        </div>
+    </div>
+
+    <div class="settings-item d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#activityModal">
+        <div class="settings-icon bg-purple bg-opacity-25 text-purple">
+            <i class="fas fa-history"></i>
+        </div>
+        <div class="flex-grow-1">
+            <h6 class="mb-1">Historique des activités</h6>
+            <p class="mb-0 text-muted small">Voir toutes vos actions récentes</p>
+        </div>
+        <div class="text-muted">
+            <i class="fas fa-chevron-right"></i>
+        </div>
+    </div>
+
+    <!-- Support Section -->
+    <h5 class="section-title">Support</h5>
+    <div class="settings-item d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#helpModal">
+        <div class="settings-icon bg-info bg-opacity-25 text-info">
+            <i class="fas fa-question-circle"></i>
+        </div>
+        <div class="flex-grow-1">
+            <h6 class="mb-1">Aide</h6>
+            <p class="mb-0 text-muted small">Documentation et support</p>
+        </div>
+        <div class="text-muted">
+            <i class="fas fa-chevron-right"></i>
+        </div>
+    </div>
+
+    <div class="settings-item d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#aboutModal">
+        <div class="settings-icon bg-secondary bg-opacity-25 text-secondary">
+            <i class="fas fa-info-circle"></i>
+        </div>
+        <div class="flex-grow-1">
+            <h6 class="mb-1">À propos</h6>
+            <p class="mb-0 text-muted small">Version et informations</p>
+        </div>
+        <div class="text-muted">
+            <i class="fas fa-chevron-right"></i>
+        </div>
+    </div>
+
+    <!-- Security Banner -->
+    <div class="security-banner mt-4">
+        <div class="d-flex">
+            <div class="me-3 text-success">
+                <i class="fas fa-shield-alt fa-2x"></i>
+            </div>
+            <div>
+                <h6 class="mb-1">Système Sécurisé</h6>
+                <p class="mb-0 small">Toutes vos données sont chiffrées et protégées conformément au RGPD</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center text-muted mt-4">
+        <p class="mb-1">SIAD v1.0.0 - Administration Publique</p>
+        <p class="mb-0">Système d'Aide à la Décision - Adéquation Profil/Poste</p>
+    </div>
+</div>
+
+<!-- Profile Modal -->
+<div class="modal fade" id="profileModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Mon Profil</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="profileForm" action="{% url 'update_profile_api' %}" method="POST">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <div class="text-center mb-4">
+                        <div class="profile-img">
+                            {% if user.profile.avatar %}
+                                <img src="{{ user.profile.avatar.url }}" alt="Avatar" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+                            {% else %}
+                                <i class="fas fa-user fa-3x text-primary"></i>
+                            {% endif %}
+                        </div>
+                        <h4>{{ user.get_full_name|default:user.username }}</h4>
+                        <p class="text-muted">{{ user.profile.position|default:"Superviseur" }}</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label for="firstName" class="form-label">Prénom</label>
+                                    <input type="text" class="form-control" id="firstName" name="first_name" value="{{ user.first_name }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="lastName" class="form-label">Nom</label>
+                                    <input type="text" class="form-control" id="lastName" name="last_name" value="{{ user.last_name }}">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" name="email" value="{{ user.email }}">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Téléphone</label>
+                                <input type="tel" class="form-control" id="phone" name="phone" value="{{ user.profile.phone }}">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="department" class="form-label">Département</label>
+                                <input type="text" class="form-control" id="department" name="department" value="{{ user.profile.department }}">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="position" class="form-label">Poste</label>
+                                <input type="text" class="form-control" id="position" name="position" value="{{ user.profile.position }}">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                    <button type="submit" class="btn btn-primary" id="saveProfileBtn">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Security Modal -->
+<div class="modal fade" id="securityModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Sécurité du compte</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="securityForm" action="{% url 'change_password_api' %}" method="POST">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="me-3 text-primary">
+                                    <i class="fas fa-lock fa-2x"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1">Mot de passe actuel</h6>
+                                    <p class="mb-0 text-muted">Dernière modification: {{ user.profile.password_changed_date|date:"d/m/Y" }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="passwordForm">
+                        <h6 class="mt-4 mb-3">Modifier le mot de passe</h6>
+                        <div class="mb-3">
+                            <label class="form-label">Ancien mot de passe</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" name="old_password" placeholder="Entrez votre mot de passe actuel" required>
+                                <button class="btn btn-outline-secondary toggle-password" type="button">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Nouveau mot de passe</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" name="new_password1" placeholder="Entrez votre nouveau mot de passe" required>
+                                <button class="btn btn-outline-secondary toggle-password" type="button">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="form-text">Minimum 8 caractères avec chiffres, lettres et caractères spéciaux</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Confirmer le mot de passe</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" name="new_password2" placeholder="Confirmez votre nouveau mot de passe" required>
+                                <button class="btn btn-outline-secondary toggle-password" type="button">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <h6 class="mb-3">Authentification à deux facteurs</h6>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="twoFactorSwitch" name="two_factor" {% if user.profile.two_factor_enabled %}checked{% endif %}>
+                            <label class="form-check-label" for="twoFactorSwitch">Activer la double authentification</label>
+                        </div>
+                        <p class="form-text text-muted small">Ajoutez une couche de sécurité supplémentaire à votre compte</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="submit" class="btn btn-primary" id="saveSecurityBtn">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    // Gestion de l'affichage des mots de passe
+    $('.toggle-password').on('click', function() {
+        const input = $(this).closest('.input-group').find('input');
+        const type = input.attr('type') === 'password' ? 'text' : 'password';
+        input.attr('type', type);
+        $(this).find('i').toggleClass('fa-eye fa-eye-slash');
+    });
+
+    // Gestion des formulaires avec AJAX
+    $('#profileForm').on('submit', function(e) {
+        e.preventDefault();
+        const form = $(this);
+        const submitBtn = $('#saveProfileBtn');
+        
+        submitBtn.html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Enregistrement...');
+        submitBtn.prop('disabled', true);
+        
+        $.ajax({
+            type: form.attr('method'),
+            url: form.attr('action'),
+            data: form.serialize(),
+            success: function(response) {
+                if (response.success) {
+                    alert('Profil mis à jour avec succès');
+                    $('#profileModal').modal('hide');
+                } else {
+                    alert('Erreur: ' + response.message);
+                }
+            },
+            error: function() {
+                alert('Une erreur est survenue lors de la mise à jour du profil');
+            },
+            complete: function() {
+                submitBtn.html('Enregistrer');
+                submitBtn.prop('disabled', false);
+            }
+        });
+    });
+    
+    $('#securityForm').on('submit', function(e) {
+        e.preventDefault();
+        const form = $(this);
+        const submitBtn = $('#saveSecurityBtn');
+        
+        submitBtn.html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Enregistrement...');
+        submitBtn.prop('disabled', true);
+        
+        $.ajax({
+            type: form.attr('method'),
+            url: form.attr('action'),
+            data: form.serialize(),
+            success: function(response) {
+                if (response.success) {
+                    alert('Paramètres de sécurité mis à jour avec succès');
+                    $('#securityModal').modal('hide');
+                } else {
+                    alert('Erreur: ' + response.message);
+                }
+            },
+            error: function() {
+                alert('Une erreur est survenue lors de la mise à jour des paramètres de sécurité');
+            },
+            complete: function() {
+                submitBtn.html('Enregistrer');
+                submitBtn.prop('disabled', false);
+            }
+        });
+    });
+
+    // Gestion des notifications
+    $('#notificationsSwitch').on('change', function() {
+        const isEnabled = $(this).is(':checked');
+        
+        $.ajax({
+            type: 'POST',
+            url: '{% url "toggle_notifications_api" %}',
+            data: {
+                enabled: isEnabled,
+                csrfmiddlewaretoken: '{{ csrf_token }}'
+            },
+            success: function(response) {
+                if (!response.success) {
+                    $('#notificationsSwitch').prop('checked', !isEnabled);
+                    alert('Erreur: ' + response.message);
+                }
+            },
+            error: function() {
+                $('#notificationsSwitch').prop('checked', !isEnabled);
+                alert('Une erreur est survenue lors de la modification des paramètres de notification');
+            }
+        });
+    });
+
+    // Gestion de la double authentification
+    $('#twoFactorSwitch').on('change', function() {
+        const isEnabled = $(this).is(':checked');
+        
+        $.ajax({
+            type: 'POST',
+            url: '{% url "toggle_2fa_api" %}',
+            data: {
+                enabled: isEnabled,
+                csrfmiddlewaretoken: '{{ csrf_token }}'
+            },
+            success: function(response) {
+                if (response.success) {
+                    alert('Paramètre 2FA mis à jour');
+                } else {
+                    $('#twoFactorSwitch').prop('checked', !isEnabled);
+                    alert('Erreur: ' + response.message);
+                }
+            },
+            error: function() {
+                $('#twoFactorSwitch').prop('checked', !isEnabled);
+                alert('Une erreur est survenue lors de la modification du paramètre 2FA');
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

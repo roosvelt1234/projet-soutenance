@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+    <h2>Gestion des Postes</h2>
+
+    <!-- Formulaire de création -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>Créer un nouveau poste</h5>
+        </div>
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+                <div class="row">
+                    {% for field in form %}
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                        <div class="text-danger">{{ field.errors }}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                <button type="submit" class="btn btn-primary">Soumettre pour validation</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Liste des postes -->
+    <div class="card">
+        <div class="card-header">
+            <h5>Liste des postes</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Intitulé</th>
+                            <th>Unité de travail</th>
+                            <th>Effectif demandé</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for poste in postes %}
+                        <tr>
+                            <td>{{ poste.intitule_poste }}</td>
+                            <td>{{ poste.unite_travail }}</td>
+                            <td>{{ poste.effectif_demande }}</td>
+                            <td>
+                                <span class="badge bg-{% if poste.est_actif %}success{% else %}secondary{% endif %}">
+                                    {% if poste.est_actif %}Actif{% else %}Inactif{% endif %}
+                                </span>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-warning" data-bs-toggle="modal" 
+                                        data-bs-target="#modifierModal{{ poste.id }}">
+                                    Modifier
+                                </button>
+                                <form method="post" action="{% url 'supprimer_poste_gestionnaire' poste.id %}" 
+                                      class="d-inline">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-danger" 
+                                            onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce poste ?')">
+                                        Supprimer
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal pour modification -->
+{% for poste in postes %}
+<div class="modal fade" id="modifierModal{{ poste.id }}" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Modifier {{ poste.intitule_poste }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" action="{% url 'modifier_poste_gestionnaire' poste.id %}">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <!-- Formulaire de modification similaire au formulaire de création -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="submit" class="btn btn-primary">Soumettre modifications</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}

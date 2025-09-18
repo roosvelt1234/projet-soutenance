@@ -1,0 +1,299 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>
+            <i class="fas fa-users me-2"></i>
+            Gestion des Équipes
+        </h2>
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createTeamModal">
+            <i class="fas fa-plus me-2"></i>Nouvelle Équipe
+        </button>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <!-- Cartes de statistiques -->
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="card bg-primary text-white">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div class="flex-grow-1">
+                                    <h5 class="card-title">Équipes Actives</h5>
+                                    <h2 class="card-text">8</h2>
+                                </div>
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-users fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card bg-success text-white">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div class="flex-grow-1">
+                                    <h5 class="card-title">Membres Total</h5>
+                                    <h2 class="card-text">42</h2>
+                                </div>
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-user-friends fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card bg-info text-white">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div class="flex-grow-1">
+                                    <h5 class="card-title">Projets en Cours</h5>
+                                    <h2 class="card-text">15</h2>
+                                </div>
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-tasks fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card bg-warning text-white">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div class="flex-grow-1">
+                                    <h5 class="card-title">Tâches Assignées</h5>
+                                    <h2 class="card-text">127</h2>
+                                </div>
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-clipboard-list fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Liste des équipes -->
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">
+                        <i class="fas fa-list me-2"></i>
+                        Liste des Équipes
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Nom de l'Équipe</th>
+                                    <th>Chef d'Équipe</th>
+                                    <th>Membres</th>
+                                    <th>Projets Actifs</th>
+                                    <th>Statut</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <strong>Équipe Développement</strong>
+                                        <br>
+                                        <small class="text-muted">Département IT</small>
+                                    </td>
+                                    <td>Jean Dupont</td>
+                                    <td>8 membres</td>
+                                    <td>3 projets</td>
+                                    <td>
+                                        <span class="badge bg-success">Active</span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <a href="#" class="btn btn-sm btn-outline-primary">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            <a href="#" class="btn btn-sm btn-outline-warning">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a href="#" class="btn btn-sm btn-outline-danger">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>Équipe Marketing</strong>
+                                        <br>
+                                        <small class="text-muted">Département Commercial</small>
+                                    </td>
+                                    <td>Marie Martin</td>
+                                    <td>6 membres</td>
+                                    <td>2 projets</td>
+                                    <td>
+                                        <span class="badge bg-success">Active</span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <a href="#" class="btn btn-sm btn-outline-primary">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            <a href="#" class="btn btn-sm btn-outline-warning">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a href="#" class="btn btn-sm btn-outline-danger">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>Équipe RH</strong>
+                                        <br>
+                                        <small class="text-muted">Département Ressources Humaines</small>
+                                    </td>
+                                    <td>Pierre Leroy</td>
+                                    <td>5 membres</td>
+                                    <td>4 projets</td>
+                                    <td>
+                                        <span class="badge bg-success">Active</span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <a href="#" class="btn btn-sm btn-outline-primary">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            <a href="#" class="btn btn-sm btn-outline-warning">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a href="#" class="btn btn-sm btn-outline-danger">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>Équipe Support</strong>
+                                        <br>
+                                        <small class="text-muted">Département Client</small>
+                                    </td>
+                                    <td>Sophie Lambert</td>
+                                    <td>7 membres</td>
+                                    <td>1 projet</td>
+                                    <td>
+                                        <span class="badge bg-warning">En pause</span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <a href="#" class="btn btn-sm btn-outline-primary">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            <a href="#" class="btn btn-sm btn-outline-warning">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a href="#" class="btn btn-sm btn-outline-danger">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Création Équipe -->
+<div class="modal fade" id="createTeamModal" tabindex="-1" aria-labelledby="createTeamModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="createTeamModalLabel">
+                    <i class="fas fa-plus me-2"></i>Créer une Nouvelle Équipe
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Nom de l'Équipe</label>
+                            <input type="text" class="form-control" placeholder="Entrez le nom de l'équipe">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Département</label>
+                            <select class="form-select">
+                                <option selected>Sélectionnez un département</option>
+                                <option>IT</option>
+                                <option>Commercial</option>
+                                <option>Ressources Humaines</option>
+                                <option>Support Client</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Chef d'Équipe</label>
+                            <select class="form-select">
+                                <option selected>Sélectionnez un chef d'équipe</option>
+                                <option>Jean Dupont</option>
+                                <option>Marie Martin</option>
+                                <option>Pierre Leroy</option>
+                                <option>Sophie Lambert</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Statut</label>
+                            <select class="form-select">
+                                <option selected>Active</option>
+                                <option>Inactive</option>
+                                <option>En pause</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" rows="3" placeholder="Description de l'équipe..."></textarea>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Membres</label>
+                            <select class="form-select" multiple>
+                                <option>Alice Johnson</option>
+                                <option>Bob Wilson</option>
+                                <option>Charlie Brown</option>
+                                <option>Diana Prince</option>
+                                <option>Edward Smith</option>
+                            </select>
+                            <div class="form-text">Maintenez Ctrl pour sélectionner plusieurs membres</div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                <button type="button" class="btn btn-primary">Créer l'Équipe</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    $(document).ready(function() {
+        // Initialisation des tooltips
+        $('[data-bs-toggle="tooltip"]').tooltip();
+        
+        // Initialisation des popovers
+        $('[data-bs-toggle="popover"]').popover();
+    });
+</script>
+{% endblock %}

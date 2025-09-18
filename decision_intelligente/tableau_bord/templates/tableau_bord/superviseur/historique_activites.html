@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>
+            <i class="fas fa-history me-2"></i>
+            Historique des Activités
+        </h2>
+        <a href="{% url 'tableau_bord_superviseur' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left me-2"></i>Retour au tableau de bord
+        </a>
+    </div>
+
+    <!-- Barre de recherche -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="get" class="row g-3">
+                <div class="col-md-8">
+                    <input type="text" name="q" class="form-control" placeholder="Rechercher une activité..." 
+                           value="{{ query }}">
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-search me-2"></i>Rechercher
+                    </button>
+                </div>
+                <div class="col-md-2">
+                    <a href="{% url 'historique_activites' %}" class="btn btn-outline-secondary w-100">
+                        <i class="fas fa-sync me-2"></i>Réinitialiser
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Résultats de recherche -->
+    {% if query %}
+    <div class="alert alert-info mb-4">
+        <i class="fas fa-info-circle me-2"></i>
+        {% if activites %}
+            {{ activites.paginator.count }} activité(s) trouvée(s) pour "{{ query }}"
+        {% else %}
+            Aucune activité trouvée pour "{{ query }}"
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- Liste des activités -->
+    <div class="card">
+        <div class="card-header bg-light d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">
+                <i class="fas fa-list me-2"></i>
+                Toutes les activités
+            </h5>
+            <span class="badge bg-primary">{{ activites.paginator.count }} activité(s)</span>
+        </div>
+        <div class="card-body">
+            {% if activites %}
+                <div class="timeline">
+                    {% for activite in activites %}
+                    <div class="timeline-item">
+                        <div class="timeline-marker">
+                            {% if "connexion" in activite.action|lower %}
+                                <i class="fas fa-sign-in-alt bg-success"></i>
+                            {% elif "validation" in activite.action|lower %}
+                                <i class="fas fa-check-circle bg-primary"></i>
+                            {% elif "rapport" in activite.action|lower %}
+                                <i class="fas fa-file-alt bg-info"></i>
+                            {% elif "modification" in activite.action|lower %}
+                                <i class="fas fa-edit bg-warning"></i>
+                            {% else %}
+                                <i class="fas fa-circle bg-secondary"></i>
+                            {% endif %}
+                        </div>
+                        <div class="timeline-content">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h6 class="mb-0 text-primary">{{ activite.action }}</h6>
+                                <small class="text-muted">{{ activite.date|date:"d/m/Y H:i" }}</small>
+                            </div>
+                            <p class="mb-2">{{ activite.details }}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">
+                                    <i class="fas fa-user me-1"></i>{{ activite.utilisateur }}
+                                </small>
+                                <span class="badge bg-secondary">{{ activite.date|timesince }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                    <h5>Aucune activité enregistrée</h5>
+                    <p class="text-muted">Vos activités apparaîtront ici.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Pagination (si nécessaire) -->
+    {% if activites.has_other_pages %}
+    <nav aria-label="Page navigation" class="mt-4">
+        <ul class="pagination justify-content-center">
+            {% if activites.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ activites.previous_page_number }}{% if query %}&q={{ query }}{% endif %}" aria-label="Previous">
+                    <span aria-hidden="true">&laquo;</span>
+                </a>
+            </li>
+            {% endif %}
+            
+            {% for i in activites.paginator.page_range %}
+            <li class="page-item {% if activites.number == i %}active{% endif %}">
+                <a class="page-link" href="?page={{ i }}{% if query %}&q={{ query }}{% endif %}">{{ i }}</a>
+            </li>
+            {% endfor %}
+            
+            {% if activites.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ activites.next_page_number }}{% if query %}&q={{ query }}{% endif %}" aria-label="Next">
+                    <span aria-hidden="true">&raquo;</span>
+                </a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.timeline {
+    position: relative;
+    padding-left: 3rem;
+    margin-left: 1rem;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: -3rem;
+    top: 0.5rem;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.timeline-marker i {
+    font-size: 0.8rem;
+}
+
+.timeline-content {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    border-left: 3px solid #dee2e6;
+}
+
+.timeline-item:hover .timeline-content {
+    background: #e9ecef;
+}
+
+/* Couleurs pour les différents types d'activités */
+.bg-success {
+    background-color: #28a745 !important;
+}
+
+.bg-primary {
+    background-color: #007bff !important;
+}
+
+.bg-info {
+    background-color: #17a2b8 !important;
+}
+
+.bg-warning {
+    background-color: #ffc107 !important;
+}
+
+.bg-secondary {
+    background-color: #6c757d !important;
+}
+</style>
+{% endblock %}

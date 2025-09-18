@@ -1,0 +1,347 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Paramètres du Superviseur - SIAD{% endblock %}
+
+{% block extra_css %}
+<style>
+    .settings-card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+        transition: transform 0.2s;
+    }
+    
+    .settings-card:hover {
+        transform: translateY(-3px);
+    }
+    
+    .settings-item {
+        padding: 15px;
+        border-radius: 12px;
+        margin-bottom: 10px;
+        background-color: white;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    
+    .settings-item:hover {
+        background-color: #f8f9fa;
+    }
+    
+    .settings-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+    }
+    
+    .section-title {
+        font-size: 16px;
+        font-weight: bold;
+        color: #2c3e50;
+        margin: 20px 0 10px 0;
+        padding-left: 10px;
+        border-left: 4px solid #1976d2;
+    }
+    
+    .bg-purple {
+        background-color: #6f42c1;
+    }
+    .text-purple {
+        color: #6f42c1;
+    }
+    
+    .settings-form {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+    }
+    
+    .activity-item {
+        border-left: 3px solid #007bff;
+        padding: 10px 15px;
+        margin-bottom: 10px;
+        background: #f8f9fa;
+    }
+    
+    .danger-zone {
+        border: 2px solid #dc3545;
+        border-radius: 12px;
+        padding: 20px;
+        background: #fff5f5;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Paramètres du Superviseur</h2>
+    <a href="{% url 'tableau_bord_superviseur' %}" class="btn btn-secondary">
+        <i class="fas fa-arrow-left me-2"></i>Retour au tableau de bord
+    </a>
+</div>
+
+<div class="container mt-4">
+    
+    <!-- Section Profil -->
+    <div class="settings-form">
+        <h5 class="section-title mb-4">Mon Profil</h5>
+        <form method="POST" action="{% url 'parametres_superviseur' %}">
+            {% csrf_token %}
+            <input type="hidden" name="section" value="profil">
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Nom</label>
+                    <input type="text" class="form-control" name="nom" value="{{ user.nom }}" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Prénom</label>
+                    <input type="text" class="form-control" name="prenom" value="{{ user.prenom }}" required>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" name="email" value="{{ user.email }}" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Téléphone</label>
+                    <input type="tel" class="form-control" name="telephone" value="{{ user.telephone }}">
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Enregistrer les modifications</button>
+        </form>
+    </div>
+
+    <!-- Section Sécurité -->
+    <div class="settings-form">
+        <h5 class="section-title mb-4">Sécurité</h5>
+        <form method="POST" action="{% url 'parametres_superviseur' %}">
+            {% csrf_token %}
+            <input type="hidden" name="section" value="securite">
+            
+            <div class="mb-4">
+                <h6>Changer le mot de passe</h6>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Mot de passe actuel</label>
+                        <input type="password" class="form-control" name="current_password">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Nouveau mot de passe</label>
+                        <input type="password" class="form-control" name="new_password">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Confirmer le mot de passe</label>
+                        <input type="password" class="form-control" name="confirm_password">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" name="two_factor" 
+                           id="twoFactor" {% if profile.two_factor_enabled %}checked{% endif %}>
+                    <label class="form-check-label" for="twoFactor">
+                        Activer la double authentification
+                    </label>
+                </div>
+                <small class="text-muted">Ajoutez une couche de sécurité supplémentaire à votre compte</small>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Mettre à jour la sécurité</button>
+        </form>
+    </div>
+
+    <!-- Section Notifications -->
+    <div class="settings-form">
+        <h5 class="section-title mb-4">Notifications</h5>
+        <form method="POST" action="{% url 'parametres_superviseur' %}">
+            {% csrf_token %}
+            <input type="hidden" name="section" value="notifications">
+            
+            <div class="mb-3">
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" name="email_notifications" 
+                           id="emailNotifications" {% if profile.email_notifications %}checked{% endif %}>
+                    <label class="form-check-label" for="emailNotifications">
+                        Notifications par email
+                    </label>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" name="notify_new_assignments" 
+                           id="newAssignments" {% if profile.notify_new_assignments %}checked{% endif %}>
+                    <label class="form-check-label" for="newAssignments">
+                        Nouvelles affectations
+                    </label>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" name="notify_validation_required" 
+                           id="validationRequired" {% if profile.notify_validation_required %}checked{% endif %}>
+                    <label class="form-check-label" for="validationRequired">
+                        Validations requises
+                    </label>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" name="notify_system_updates" 
+                           id="systemUpdates" {% if profile.notify_system_updates %}checked{% endif %}>
+                    <label class="form-check-label" for="systemUpdates">
+                        Mises à jour système
+                    </label>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Enregistrer les préférences</button>
+        </form>
+    </div>
+
+    <!-- Section Apparence -->
+    <div class="settings-form">
+        <h5 class="section-title mb-4">Apparence</h5>
+        <form method="POST" action="{% url 'parametres_superviseur' %}">
+            {% csrf_token %}
+            <input type="hidden" name="section" value="apparence">
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Thème</label>
+                    <select class="form-select" name="theme">
+                        <option value="light" {% if profile.theme_preference == 'light' %}selected{% endif %}>Clair</option>
+                        <option value="dark" {% if profile.theme_preference == 'dark' %}selected{% endif %}>Sombre</option>
+                        <option value="auto" {% if profile.theme_preference == 'auto' %}selected{% endif %}>Automatique</option>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Format de date</label>
+                    <select class="form-select" name="date_format">
+                        <option value="d/m/Y" {% if profile.date_format == 'd/m/Y' %}selected{% endif %}>JJ/MM/AAAA</option>
+                        <option value="m/d/Y" {% if profile.date_format == 'm/d/Y' %}selected{% endif %}>MM/JJ/AAAA</option>
+                        <option value="Y-m-d" {% if profile.date_format == 'Y-m-d' %}selected{% endif %}>AAAA-MM-JJ</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Appliquer les changements</button>
+        </form>
+    </div>
+
+    <!-- Section Langue -->
+    <div class="settings-form">
+        <h5 class="section-title mb-4">Langue</h5>
+        <form method="POST" action="{% url 'parametres_superviseur' %}">
+            {% csrf_token %}
+            <input type="hidden" name="section" value="langue">
+            
+            <div class="mb-3">
+                <label class="form-label">Langue préférée</label>
+                <select class="form-select" name="language">
+                    <option value="fr" {% if profile.language == 'fr' %}selected{% endif %}>Français</option>
+                    <option value="en" {% if profile.language == 'en' %}selected{% endif %}>English</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Changer la langue</button>
+        </form>
+    </div>
+    <!-- Section Activités récentes -->
+    <div class="settings-form">
+        <h5 class="section-title mb-4">Activités récentes</h5>
+        {% for activite in activites_recentes %}
+        <div class="activity-item">
+            <div class="d-flex justify-content-between">
+                <strong>{{ activite.action }}</strong>
+                <span class="text-muted small">{{ activite.date|date:"d/m/Y H:i" }}</span>
+            </div>
+            <p class="mb-0 text-muted">{{ activite.details }}</p>
+        </div>
+        {% empty %}
+        <p class="text-muted">Aucune activité récente</p>
+        {% endfor %}
+    </div>
+
+    <!-- Section Export des données -->
+    <div class="settings-form">
+        <h5 class="section-title mb-4">Export des données</h5>
+        <p class="text-muted mb-3">
+            Téléchargez une copie de vos données personnelles au format JSON.
+        </p>
+        <a href="{% url 'export_data' %}" class="btn btn-outline-primary">
+            <i class="fas fa-download me-2"></i>Exporter mes données
+        </a>
+    </div>
+
+    <!-- Zone de danger -->
+    <div class="danger-zone">
+        <h5 class="section-title text-danger mb-4">Zone de danger</h5>
+        <p class="text-muted mb-3">
+            Ces actions sont irréversibles. Veuillez être certain de votre choix.
+        </p>
+        
+        <form method="POST" action="{% url 'delete_account' %}" 
+              onsubmit="return confirm('Êtes-vous certain de vouloir désactiver votre compte ? Cette action est irréversible.');">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">
+                <i class="fas fa-trash me-2"></i>Désactiver mon compte
+            </button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    // Gestion des notifications en temps réel
+    $('#emailNotifications').on('change', function() {
+        const isEnabled = $(this).is(':checked');
+        
+        $.ajax({
+            type: 'POST',
+            url: '{% url "toggle_notifications_api" %}',
+            data: {
+                enabled: isEnabled,
+                csrfmiddlewaretoken: '{{ csrf_token }}'
+            },
+            success: function(response) {
+                if (!response.success) {
+                    $('#emailNotifications').prop('checked', !isEnabled);
+                    alert('Erreur: ' + response.message);
+                }
+            },
+            error: function() {
+                $('#emailNotifications').prop('checked', !isEnabled);
+                alert('Une erreur est survenue');
+            }
+        });
+    });
+
+    // Confirmation pour les actions dangereuses
+    $('.btn-danger').on('click', function(e) {
+        if (!confirm('Êtes-vous certain de vouloir effectuer cette action ?')) {
+            e.preventDefault();
+        }
+    });
+});
+</script>
+{% endblock %}

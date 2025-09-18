@@ -1,0 +1,309 @@
+<!-- gestion_utilisateurs/templates/gestion_utilisateurs/profil_personnel.html -->
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Mon Profil - DecisionPro{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar avec navigation -->
+        <div class="col-md-3 col-lg-2 sidebar">
+            <div class="list-group">
+                <a href="#informations" class="list-group-item list-group-item-action active">
+                    <i class="fas fa-user me-2"></i>Informations personnelles
+                </a>
+                <a href="#professionnel" class="list-group-item list-group-item-action">
+                    <i class="fas fa-briefcase me-2"></i>Informations professionnelles
+                </a>
+                <a href="#competences" class="list-group-item list-group-item-action">
+                    <i class="fas fa-star me-2"></i>Compétences et formations
+                </a>
+                <a href="#historique" class="list-group-item list-group-item-action">
+                    <i class="fas fa-history me-2"></i>Historique des modifications
+                </a>
+                <a href="#securite" class="list-group-item list-group-item-action">
+                    <i class="fas fa-lock me-2"></i>Sécurité du compte
+                </a>
+            </div>
+        </div>
+
+        <!-- Contenu principal -->
+        <div class="col-md-9 col-lg-10 main-content">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1>Mon Profil Personnel</h1>
+                <div class="btn-group">
+                    <a href="{% url 'modifier_mot_de_passe' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-key me-1"></i>Changer mot de passe
+                    </a>
+                    <a href="{% url 'deconnexion' %}" class="btn btn-outline-danger">
+                        <i class="fas fa-sign-out-alt me-1"></i>Déconnexion
+                    </a>
+                </div>
+            </div>
+
+            <!-- Section Informations personnelles -->
+            <div id="informations" class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-user me-2"></i>Informations personnelles
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <strong>Matricule:</strong> {{ utilisateur.matricule }}
+                            </div>
+                            <div class="mb-3">
+                                <strong>Nom:</strong> {{ utilisateur.nom }}
+                            </div>
+                            <div class="mb-3">
+                                <strong>Prénom:</strong> {{ utilisateur.prenom }}
+                            </div>
+                            <div class="mb-3">
+                                <strong>Email:</strong> {{ utilisateur.email }}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <strong>Date de naissance:</strong> {{ utilisateur.date_naissance|default:"Non renseigné" }}
+                            </div>
+                            <div class="mb-3">
+                                <strong>Lieu de naissance:</strong> {{ utilisateur.lieu_naissance|default:"Non renseigné" }}
+                            </div>
+                            <div class="mb-3">
+                                <strong>Ville de résidence:</strong> {{ utilisateur.ville_residence|default:"Non renseigné" }}
+                            </div>
+                            <div class="mb-3">
+                                <strong>Situation matrimoniale:</strong> {{ utilisateur.situation_matrimoniale|default:"Non renseigné" }}
+                            </div>
+                            <div class="mb-3">
+                                <strong>Nombre d'enfants:</strong> {{ utilisateur.nombre_enfants }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Informations professionnelles -->
+            <div id="professionnel" class="card mb-4">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-briefcase me-2"></i>Informations professionnelles
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <strong>Poste actuel:</strong> {{ utilisateur.poste_actuel }}
+                            </div>
+                            <div class="mb-3">
+                                <strong>Année d'entrée:</strong> {{ utilisateur.annee_entree|default:"Non renseigné" }}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <strong>Type de profil:</strong> {{ utilisateur.get_profil_type_display }}
+                            </div>
+                            <div class="mb-3">
+                                <strong>Statut:</strong> 
+                                {% if utilisateur.est_actif %}
+                                    <span class="badge bg-success">Actif</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Inactif</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    {% if utilisateur.experience_professionnelle %}
+                    <div class="mt-3">
+                        <strong>Expérience professionnelle:</strong>
+                        <div class="border rounded p-3 mt-2 bg-light">
+                            {{ utilisateur.experience_professionnelle|linebreaks }}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Section Compétences et formations -->
+            <div id="competences" class="card mb-4">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-star me-2"></i>Compétences et formations
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if utilisateur.diplome %}
+                    <div class="mb-3">
+                        <strong>Diplôme:</strong> {{ utilisateur.diplome }}
+                    </div>
+                    {% endif %}
+
+                    {% if utilisateur.competences %}
+                    <div class="mb-3">
+                        <strong>Compétences:</strong>
+                        <div class="border rounded p-3 mt-2 bg-light">
+                            {{ utilisateur.competences|linebreaks }}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if utilisateur.langues %}
+                    <div class="mb-3">
+                        <strong>Langues:</strong>
+                        <div class="border rounded p-3 mt-2 bg-light">
+                            {{ utilisateur.langues|linebreaks }}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Section Historique des modifications -->
+            <div id="historique" class="card mb-4">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">
+                        <i class="fas fa-history me-2"></i>Historique des modifications
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if historique %}
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Type de modification</th>
+                                        <th>Détails</th>
+                                        <th>Effectué par</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for modif in historique %}
+                                    <tr>
+                                        <td>{{ modif.date_modification|date:"d/m/Y H:i" }}</td>
+                                        <td>{{ modif.type_modification }}</td>
+                                        <td>{{ modif.details }}</td>
+                                        <td>{{ modif.auteur_modification }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p class="text-muted">Aucune modification récente</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Section Sécurité -->
+            <div id="securite" class="card mb-4">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-lock me-2"></i>Sécurité du compte
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <strong>Dernière connexion:</strong> {{ utilisateur.last_login|date:"d/m/Y H:i"|default:"Jamais" }}
+                            </div>
+                            <div class="mb-3">
+                                <strong>Date d'inscription:</strong> {{ utilisateur.date_joined|date:"d/m/Y" }}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-grid gap-2">
+                                <a href="{% url 'modifier_mot_de_passe' %}" class="btn btn-primary">
+                                    <i class="fas fa-key me-1"></i>Modifier le mot de passe
+                                </a>
+                                <a href="{% url 'deconnexion' %}" class="btn btn-outline-danger">
+                                    <i class="fas fa-sign-out-alt me-1"></i>Se déconnecter
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .sidebar {
+        background-color: #f8f9fa;
+        min-height: calc(100vh - 76px);
+        padding: 20px 0;
+        border-right: 1px solid #dee2e6;
+    }
+    
+    .main-content {
+        padding: 20px;
+    }
+    
+    .list-group-item {
+        border: none;
+        border-radius: 0;
+        padding: 12px 20px;
+    }
+    
+    .list-group-item.active {
+        background-color: #0d6efd;
+        border-color: #0d6efd;
+    }
+    
+    .card {
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    }
+    
+    .card-header {
+        font-weight: 500;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    $(document).ready(function() {
+        // Navigation smooth scroll
+        $('.list-group-item').on('click', function(e) {
+            e.preventDefault();
+            
+            // Remove active class from all items
+            $('.list-group-item').removeClass('active');
+            
+            // Add active class to clicked item
+            $(this).addClass('active');
+            
+            // Scroll to target section
+            const target = $(this).attr('href');
+            $('html, body').animate({
+                scrollTop: $(target).offset().top - 20
+            }, 500);
+        });
+        
+        // Update active nav item on scroll
+        $(window).on('scroll', function() {
+            const scrollPosition = $(window).scrollTop();
+            
+            $('.list-group-item').each(function() {
+                const target = $(this).attr('href');
+                const targetPosition = $(target).offset().top - 100;
+                const targetHeight = $(target).outerHeight();
+                
+                if (scrollPosition >= targetPosition && scrollPosition < targetPosition + targetHeight) {
+                    $('.list-group-item').removeClass('active');
+                    $(this).addClass('active');
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Calcul d'adéquation</h2>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4>Calculer l'adéquation</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Sélectionner un personnel</label>
+                        <select class="form-select" name="personnel" required>
+                            <option value="">-- Choisir un personnel --</option>
+                            {% for personnel in personnels %}
+                            <option value="{{ personnel.id }}">
+                                {{ personnel.prenom }} {{ personnel.nom }} - {{ personnel.poste_actuel }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Sélectionner un poste</label>
+                        <select class="form-select" name="poste" required>
+                            <option value="">-- Choisir un poste --</option>
+                            {% for poste in postes %}
+                            <option value="{{ poste.id }}">
+                                {{ poste.intitule_poste }} - {{ poste.unite_travail }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-calculator me-2"></i>Calculer l'adéquation
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4>Informations</h4>
+            </div>
+            <div class="card-body">
+                <p>Cette fonctionnalité calcule le score d'adéquation entre un membre du personnel et un poste spécifique.</p>
+                <p>Le calcul prend en compte :</p>
+                <ul>
+                    <li>Les compétences du personnel</li>
+                    <li>Les exigences du poste</li>
+                    <li>L'expérience professionnelle</li>
+                    <li>Les formations et diplômes</li>
+                </ul>
+                <p>Le résultat doit être validé par un superviseur avant d'être définitif.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Statistiques détaillées</h2>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Personnel</h5>
+                <p class="card-text">{{ total_personnel }} employés</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Postes</h5>
+                <p class="card-text">{{ total_postes }} postes ({{ postes_actifs }} actifs)</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Adéquation</h5>
+                <p class="card-text">{{ moyenne_adequation|floatformat:2 }}/100</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Calculs d'adéquation</h5>
+            </div>
+            <div class="card-body">
+                <p>Total des calculs: {{ total_calculs }}</p>
+                <p>Calculs validés: {{ calculs_valides }}</p>
+                <p>En attente: {{ calculs_attente }}</p>
+                <p>Rejetés: {{ calculs_rejetes }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Répartition par type de profil</h5>
+            </div>
+            <div class="card-body">
+                {% for repartition in repartition_profil %}
+                <p>{{ repartition.profil_type }}: {{ repartition.count }}</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if meilleures_adequations %}
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Top 5 des meilleures adéquations</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Personnel</th>
+                                <th>Poste</th>
+                                <th>Score</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for adequation in meilleures_adequations %}
+                            <tr>
+                                <td>{{ adequation.personnel.prenom }} {{ adequation.personnel.nom }}</td>
+                                <td>{{ adequation.poste.intitule_poste }}</td>
+                                <td>{{ adequation.score_adequation }}/100</td>
+                                <td>{{ adequation.date_calcul|date:"d/m/Y" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Résultat Adéquation - DecisionPro{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4>🎯 Résultat d'Adéquation IA</h4>
+                </div>
+                <div class="card-body">
+                    <h5>Poste: {{ poste.intitule_poste }}</h5>
+                    <h5>Utilisateur: {{ utilisateur.prenom }} {{ utilisateur.nom }}</h5>
+                    
+                    <div class="progress mt-4" style="height: 30px;">
+                        <div class="progress-bar 
+                            {% if score >= 80 %}bg-success
+                            {% elif score >= 60 %}bg-primary
+                            {% elif score >= 40 %}bg-warning
+                            {% else %}bg-danger{% endif %}" 
+                            role="progressbar" 
+                            style="width: {{ score }}%">
+                            <h5 class="mb-0">{{ score }}%</h5>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h6>📊 Niveau de confiance: {{ explication.niveau_confiance }}</h6>
+                        <h6>💼 Recommandation: {{ explication.recommandation }}</h6>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h5>📝 Explications détaillées:</h5>
+                        <ul class="list-group">
+                            {% for explication in explication.explications %}
+                            <li class="list-group-item">{{ explication }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h5>🔍 Analyse des compétences:</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="card bg-light">
+                                    <div class="card-header">✅ Compétences de l'utilisateur</div>
+                                    <div class="card-body">
+                                        <p>{{ utilisateur.competences }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card bg-light">
+                                    <div class="card-header">🎯 Compétences requises</div>
+                                    <div class="card-body">
+                                        <p>{{ poste.competences_requises }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <a href="{% url 'dashboard_ia' %}" class="btn btn-primary">
+                            ← Retour au dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

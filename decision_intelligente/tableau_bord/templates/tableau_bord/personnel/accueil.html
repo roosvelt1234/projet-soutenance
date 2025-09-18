@@ -1,0 +1,135 @@
+<!-- tableau_bord/templates/tableau_bord/personnel/accueil.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Tableau de bord - Personnel</h2>
+        <div class="btn-group">
+            <a href="{% url 'modifier_mot_de_passe_personnel' %}" class="btn btn-outline-primary">
+                <i class="fas fa-key me-1"></i>Changer mot de passe
+            </a>
+            <a href="{% url 'deconnexion' %}" class="btn btn-outline-danger">
+                <i class="fas fa-sign-out-alt me-1"></i>Déconnexion
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Mon profil personnel</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Matricule:</strong> {{ utilisateur.matricule }}</p>
+                            <p><strong>Nom:</strong> {{ utilisateur.nom }}</p>
+                            <p><strong>Prénom:</strong> {{ utilisateur.prenom }}</p>
+                            <p><strong>Email:</strong> {{ utilisateur.email }}</p>
+                            <p><strong>Date de naissance:</strong> {{ utilisateur.date_naissance|default:"Non renseigné" }}</p>
+                            <p><strong>Lieu de naissance:</strong> {{ utilisateur.lieu_naissance|default:"Non renseigné" }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Ville de résidence:</strong> {{ utilisateur.ville_residence|default:"Non renseigné" }}</p>
+                            <p><strong>Situation matrimoniale:</strong> {{ utilisateur.situation_matrimoniale|default:"Non renseigné" }}</p>
+                            <p><strong>Nombre d'enfants:</strong> {{ utilisateur.nombre_enfants }}</p>
+                            <p><strong>Poste actuel:</strong> {{ utilisateur.poste_actuel }}</p>
+                            <p><strong>Année d'entrée:</strong> {{ utilisateur.annee_entree|default:"Non renseigné" }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <h5>Expérience professionnelle</h5>
+                            <div class="border rounded p-3 bg-light">
+                                {{ utilisateur.experience_professionnelle|default:"Non renseigné"|linebreaks }}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Compétences</h5>
+                            <div class="border rounded p-3 bg-light">
+                                {{ utilisateur.competences|default:"Non renseigné"|linebreaks }}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <h5>Diplôme</h5>
+                            <div class="border rounded p-3 bg-light">
+                                {{ utilisateur.diplome|default:"Non renseigné" }}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Langues</h5>
+                            <div class="border rounded p-3 bg-light">
+                                {{ utilisateur.langues|default:"Non renseigné"|linebreaks }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section Historique des modifications (si vous l'implémentez plus tard) -->
+                    <div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-history me-2"></i>
+                    Historique des modifications
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if historique_modifications %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Action</th>
+                                    <th>Modèle</th>
+                                    <th>Détails des modifications</th>
+                                    <th>Modifié par</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for modif in historique_modifications %}
+                                <tr>
+                                    <td>{{ modif.date_modification|date:"d/m/Y H:i" }}</td>
+                                    <td>
+                                        <span class="badge bg-{% if modif.action == 'create' %}success{% elif modif.action == 'update' %}warning{% else %}danger{% endif %}">
+                                            {{ modif.get_action_display }}
+                                        </span>
+                                    </td>
+                                    <td>{{ modif.modele }}</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-info" type="button" 
+                                                data-bs-toggle="collapse" 
+                                                data-bs-target="#details-{{ modif.id }}" 
+                                                aria-expanded="false">
+                                            Voir détails
+                                        </button>
+                                        <div class="collapse mt-2" id="details-{{ modif.id }}">
+                                            <div class="card card-body">
+                                                <pre class="mb-0">{{ modif.get_changes_display }}</pre>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>{{ modif.modifie_par.get_full_name|default:"Système" }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-3">
+                        <i class="fas fa-inbox fa-2x text-muted mb-2"></i>
+                        <p class="text-muted mb-0">Aucune modification enregistrée</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

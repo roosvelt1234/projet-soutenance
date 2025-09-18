@@ -1,0 +1,63 @@
+<!-- gestion_utilisateurs/templates/gestion_utilisateurs/modifier_mot_de_passe.html -->
+{% extends 'base.html' %}
+
+{% block title %}Modifier le mot de passe - DecisionPro{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="text-center">
+                    <i class="fas fa-key me-2"></i>Modifier le mot de passe
+                </h3>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    {% if form.errors %}
+                    <div class="alert alert-danger">
+                        <strong>Erreurs:</strong>
+                        <ul>
+                            {% for field, errors in form.errors.items %}
+                                {% for error in errors %}
+                                    <li>{{ error }}</li>
+                                {% endfor %}
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="mb-3">
+                        <label for="id_old_password" class="form-label">Ancien mot de passe</label>
+                        <input type="password" class="form-control" id="id_old_password" name="old_password" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="id_new_password1" class="form-label">Nouveau mot de passe</label>
+                        <input type="password" class="form-control" id="id_new_password1" name="new_password1" required>
+                        <div class="form-text">
+                            Votre mot de passe doit contenir au moins 8 caractères et ne peut pas être trop commun.
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="id_new_password2" class="form-label">Confirmation du nouveau mot de passe</label>
+                        <input type="password" class="form-control" id="id_new_password2" name="new_password2" required>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-1"></i>Enregistrer le nouveau mot de passe
+                        </button>
+                        <a href="{% url 'profil_personnel' %}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-1"></i>Retour au profil
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

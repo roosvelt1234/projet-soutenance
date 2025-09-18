@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Rapport du Personnel - DecisionPro</title>
+    <style>
+        /* Utilisez un CSS simple et compatible */
+        body { 
+            font-family: "DejaVu Sans", "Arial", sans-serif;
+            margin: 20px;
+            font-size: 12px;
+        }
+        h1 { 
+            color: #2c3e50; 
+            text-align: center;
+            font-size: 18px;
+        }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 20px;
+        }
+        th, td { 
+            border: 1px solid #ddd; 
+            padding: 8px; 
+            text-align: left;
+        }
+        th { 
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        .header { 
+            text-align: center; 
+            margin-bottom: 30px;
+        }
+        .footer { 
+            margin-top: 50px; 
+            text-align: right; 
+            font-size: 10px; 
+            color: #666;
+        }
+        /* Évitez les styles complexes */
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Rapport du Personnel</h1>
+        <p>DecisionPro - Plateforme d'Aide à la Décision</p>
+        <p>Généré le : {{ date_generation|date:"d/m/Y à H:i" }}</p>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Matricule</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Email</th>
+                <th>Poste actuel</th>
+                <th>Année entrée</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for personnel in personnels %}
+            <tr>
+                <td>{{ personnel.matricule }}</td>
+                <td>{{ personnel.nom }}</td>
+                <td>{{ personnel.prenom }}</td>
+                <td>{{ personnel.email }}</td>
+                <td>{{ personnel.poste_actuel }}</td>
+                <td>{{ personnel.annee_entree }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="footer">
+        <p>Total : {{ personnels.count }} employés</p>
+        <p>DecisionPro © {{ date_generation|date:"Y" }}</p>
+    </div>
+</body>
+</html>

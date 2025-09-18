@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Résultat IA - DecisionPro{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <!-- En-tête -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>🎯 Résultat Intelligence Artificielle</h2>
+                <a href="{% url 'tableau_bord_superviseur' %}" class="btn btn-secondary">
+                    ← Retour au tableau de bord
+                </a>
+            </div>
+
+            <!-- Carte Résultat -->
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-brain me-2"></i>
+                        Analyse d'Adéquation IA
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <!-- Informations de base -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h5>👤 Candidat</h5>
+                            <p class="fs-5">{{ utilisateur.prenom }} {{ utilisateur.nom }}</p>
+                            <p class="text-muted">{{ utilisateur.matricule }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>💼 Poste</h5>
+                            <p class="fs-5">{{ poste.intitule_poste }}</p>
+                            <p class="text-muted">{{ poste.unite_travail }}</p>
+                        </div>
+                    </div>
+
+                    <!-- Score Principal -->
+                    <div class="text-center mb-4">
+                        <h3 class="text-primary">Score d'Adéquation</h3>
+                        <div class="display-1 fw-bold text-primary">{{ score }}%</div>
+                        
+                        <!-- Barre de progression -->
+                        <div class="progress mt-3" style="height: 30px;">
+                            <div class="progress-bar 
+                                {% if score >= 80 %}bg-success
+                                {% elif score >= 60 %}bg-primary
+                                {% elif score >= 40 %}bg-warning
+                                {% else %}bg-danger{% endif %}" 
+                                role="progressbar" 
+                                style="width: {{ score }}%">
+                                <span class="fs-5">{{ score }}%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recommandation -->
+                    <div class="alert 
+                        {% if score >= 80 %}alert-success
+                        {% elif score >= 60 %}alert-primary
+                        {% elif score >= 40 %}alert-warning
+                        {% else %}alert-danger{% endif %}">
+                        <h5 class="alert-heading">
+                            <i class="fas fa-{% if score >= 80 %}check-circle{% elif score >= 60 %}thumbs-up{% else %}exclamation-triangle{% endif %} me-2"></i>
+                            {{ explication.recommandation }}
+                        </h5>
+                        <p class="mb-0">Niveau de confiance: <strong>{{ explication.niveau_confiance }}</strong></p>
+                    </div>
+
+                    <!-- Analyse détaillée -->
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-header bg-info text-white">
+                                    <h6 class="mb-0">✅ Points Forts</h6>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="list-group list-group-flush">
+                                        {% for explication in explication.explications %}
+                                            {% if 'correspondantes' in explication or 'correspond partiellement' in explication %}
+                                                <li class="list-group-item text-success">
+                                                    <i class="fas fa-check-circle me-2"></i>{{ explication }}
+                                                </li>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-header bg-warning text-dark">
+                                    <h6 class="mb-0">📈 Points d'Amélioration</h6>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="list-group list-group-flush">
+                                        {% for explication in explication.explications %}
+                                            {% if 'développer' in explication or 'manquantes' in explication %}
+                                                <li class="list-group-item text-warning">
+                                                    <i class="fas fa-exclamation-circle me-2"></i>{{ explication }}
+                                                </li>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="mt-4 text-center">
+                        <a href="{% url 'tableau_bord_superviseur' %}" class="btn btn-primary me-2">
+                            <i class="fas fa-sync me-1"></i> Nouvelle Analyse
+                        </a>
+                        <button class="btn btn-outline-primary" onclick="window.print()">
+                            <i class="fas fa-print me-1"></i> Imprimer le Rapport
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

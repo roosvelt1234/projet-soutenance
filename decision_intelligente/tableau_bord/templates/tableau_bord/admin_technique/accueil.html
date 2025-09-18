@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Tableau de bord - Administrateur Technique</h2>
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Personnel</h5>
+                <p class="card-text">{{ total_personnel }} employés</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Postes</h5>
+                <p class="card-text">{{ total_postes }} postes</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Adéquation moyenne</h5>
+                <p class="card-text">{{ moyenne_adequation }}/100</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h4>Actions disponibles</h4>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    <a href="#" class="list-group-item list-group-item-action">Gérer les utilisateurs</a>
+                    <a href="#" class="list-group-item list-group-item-action">Gérer les postes</a>
+                    <a href="#" class="list-group-item list-group-item-action">Calculer l'adéquation</a>
+                    <a href="#" class="list-group-item list-group-item-action">Valider les opérations</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

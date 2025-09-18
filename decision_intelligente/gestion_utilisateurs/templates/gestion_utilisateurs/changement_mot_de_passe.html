@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="text-center">Changer le mot de passe</h3>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="ancien_mot_de_passe" class="form-label">Ancien mot de passe</label>
+                        <input type="password" class="form-control" id="ancien_mot_de_passe" name="ancien_mot_de_passe" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="nouveau_mot_de_passe1" class="form-label">Nouveau mot de passe</label>
+                        <input type="password" class="form-control" id="nouveau_mot_de_passe1" name="nouveau_mot_de_passe1" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="nouveau_mot_de_passe2" class="form-label">Confirmer le nouveau mot de passe</label>
+                        <input type="password" class="form-control" id="nouveau_mot_de_passe2" name="nouveau_mot_de_passe2" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Changer le mot de passe</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

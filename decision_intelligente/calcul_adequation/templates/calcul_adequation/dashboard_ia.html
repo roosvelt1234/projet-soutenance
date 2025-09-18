@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard IA - DecisionPro{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h1 class="mt-4">📊 Dashboard Intelligence Artificielle</h1>
+    
+    <div class="row mt-4">
+        <!-- Carte Insights Utilisateur -->
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h5>🎯 Mes Insights Personnalisés</h5>
+                </div>
+                <div class="card-body">
+                    {% if insights_utilisateur %}
+                    <div class="mb-3">
+                        <strong>Niveau de Compétitivité:</strong>
+                        <div class="progress mt-2">
+                            <div class="progress-bar" role="progressbar" 
+                                 style="width: {{ insights_utilisateur.niveau_competitivite }}%">
+                                {{ insights_utilisateur.niveau_competitivite }}%
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <strong>Position sur le marché:</strong>
+                        <p class="text-muted">{{ insights_utilisateur.analyse_marche }}</p>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <strong>Formations recommandées:</strong>
+                        <ul class="list-group">
+                            {% for formation in insights_utilisateur.formations_recommandees %}
+                            <li class="list-group-item">{{ formation }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% else %}
+                    <p class="text-muted">Données insuffisantes pour générer des insights</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Carte Tendances Marché -->
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h5>📈 Tendances du Marché</h5>
+                </div>
+                <div class="card-body">
+                    <h6>Top 5 Compétences Recherchées:</h6>
+                    <ul class="list-group">
+                        {% for competence, count in tendances_embauche.competences_emergentes|slice:":5" %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {{ competence }}
+                            <span class="badge bg-primary rounded-pill">{{ count }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    
+                    <h6 class="mt-3">Postes Difficiles à Pourvoir:</h6>
+                    <ul class="list-group">
+                        {% for poste in tendances_embauche.postes_difficiles_pourvoir %}
+                        <li class="list-group-item">
+                            {{ poste.poste.titre }} (Score moyen: {{ poste.score_moyen|floatformat:1 }}%)
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Carte Conformité -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header bg-info text-white">
+                    <h5>⚖️ Conformité Réglementaire</h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle"></i>
+                        Système conforme au droit du travail camerounais
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Dernier Audit:</h6>
+                            <p>{{ rapport_conformite.date_audit|date:"d/m/Y H:i" }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Recommandations:</h6>
+                            <ul>
+                                {% for recommandation in rapport_conformite.recommendations %}
+                                <li>{{ recommandation }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

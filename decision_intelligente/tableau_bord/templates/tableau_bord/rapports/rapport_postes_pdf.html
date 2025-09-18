@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Rapport du Personnel - DecisionPro</title>
+    <style>
+        /* Utilisez un CSS simple et compatible */
+        body { 
+            font-family: "DejaVu Sans", "Arial", sans-serif;
+            margin: 20px;
+            font-size: 12px;
+        }
+        h1 { 
+            color: #2c3e50; 
+            text-align: center;
+            font-size: 18px;
+        }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 20px;
+        }
+        th, td { 
+            border: 1px solid #ddd; 
+            padding: 8px; 
+            text-align: left;
+        }
+        th { 
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        .header { 
+            text-align: center; 
+            margin-bottom: 30px;
+        }
+        .footer { 
+            margin-top: 50px; 
+            text-align: right; 
+            font-size: 10px; 
+            color: #666;
+        }
+        /* Évitez les styles complexes */
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Rapport des Postes</h1>
+        <p>DecisionPro - Plateforme d'Aide à la Décision</p>
+        <p>Généré le : {{ date_generation|date:"d/m/Y à H:i" }}</p>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Intitulé du poste</th>
+                <th>Unité de travail</th>
+                <th>Domaine de formation</th>
+                <th>Diplôme minimum</th>
+                <th>Effectif demandé</th>
+                <th>Statut</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for poste in postes %}
+            <tr>
+                <td>{{ poste.intitule_poste }}</td>
+                <td>{{ poste.unite_travail }}</td>
+                <td>{{ poste.domaine_formation }}</td>
+                <td>{{ poste.diplome_minimum }}</td>
+                <td>{{ poste.effectif_demande }}</td>
+                <td class="{% if poste.est_actif %}actif{% else %}inactif{% endif %}">
+                    {% if poste.est_actif %}Actif{% else %}Inactif{% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="footer">
+        <p>Total : {{ postes.count }} postes</p>
+        <p>DecisionPro © {{ date_generation|date:"Y" }}</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,216 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>
+            <i class="fas fa-robot me-2"></i>
+            Interface Intelligence Artificielle
+        </h2>
+        <a href="{% url 'tableau_bord_superviseur' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left me-2"></i>Retour au tableau de bord
+        </a>
+    </div>
+
+    <!-- Cartes de statistiques -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                Personnel analysé</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_personnel }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-users fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                Postes disponibles</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_postes }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-briefcase fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                Analyses réalisées</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ derniers_calculs|length }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-chart-line fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                Score moyen</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">78%</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-percent fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fonctionnalités IA -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-calculator me-2"></i>
+                        Calcul d'Adéquation IA
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p>Utilisez nos algorithmes avancés pour calculer l'adéquation entre personnel et postes.</p>
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'calcul_adequation' %}" class="btn btn-outline-primary">
+                            <i class="fas fa-play me-2"></i>Démarrer un calcul
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        Recommandations Intelligentes
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p>Obtenez des suggestions personnalisées basées sur l'analyse des compétences.</p>
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'recommandations_utilisateur' utilisateur_id=1 %}" class="btn btn-outline-success">
+                            <i class="fas fa-list me-2"></i>Voir les recommandations
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-chart-bar me-2"></i>
+                        Analytics Avancés
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p>Visualisez les données d'adéquation avec nos tableaux de bord interactifs.</p>
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'statistiques' %}" class="btn btn-outline-info">
+                            <i class="fas fa-chart-pie me-2"></i>Explorer les analytics
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-header bg-warning text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-cogs me-2"></i>
+                        Paramètres IA
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p>Configurez les algorithmes et modèles d'IA selon vos besoins.</p>
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'parametres_superviseur' %}" class="btn btn-outline-warning">
+                            <i class="fas fa-sliders-h me-2"></i>Configurer l'IA
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dernières analyses -->
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">
+                <i class="fas fa-history me-2"></i>
+                Dernières analyses IA
+            </h5>
+        </div>
+        <div class="card-body">
+            {% if derniers_calculs %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Personnel</th>
+                            <th>Poste</th>
+                            <th>Score</th>
+                            <th>Date</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for calcul in derniers_calculs %}
+                        <tr>
+                            <td>{{ calcul.personnel.prenom }} {{ calcul.personnel.nom }}</td>
+                            <td>{{ calcul.poste.intitule_poste }}</td>
+                            <td>
+                                <span class="badge bg-{% if calcul.score_adequation >= 80 %}success{% elif calcul.score_adequation >= 60 %}warning{% else %}danger{% endif %}">
+                                    {{ calcul.score_adequation }}%
+                                </span>
+                            </td>
+                            <td>{{ calcul.date_calcul|date:"d/m/Y H:i" }}</td>
+                            <td>
+                                <span class="badge bg-{% if calcul.statut_validation == 'valide' %}success{% elif calcul.statut_validation == 'en_attente' %}warning{% else %}danger{% endif %}">
+                                    {{ calcul.get_statut_validation_display }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center py-4">
+                <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                <p class="text-muted">Aucune analyse IA réalisée pour le moment</p>
+                <a href="{% url 'calcul_adequation_view' %}" class="btn btn-primary">
+                    <i class="fas fa-plus me-2"></i>Effectuer une première analyse
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

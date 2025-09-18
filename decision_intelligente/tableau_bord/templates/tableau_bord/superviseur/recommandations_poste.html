@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>🎯 Recommandations IA pour le poste: {{ poste.intitule_poste }}</h2>
+        <a href="{% url 'gestion_postes' %}" class="btn btn-secondary">
+            ← Retour aux postes
+        </a>
+    </div>
+
+    <div class="alert alert-info">
+        <i class="fas fa-robot me-2"></i>
+        L'IA a analysé {{ total_recommandations }} utilisateurs correspondants à ce poste
+    </div>
+
+    {% if recommendations %}
+    <div class="row">
+        {% for reco in recommendations %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        {{ reco.utilisateur.prenom }} {{ reco.utilisateur.nom }}
+                        <span class="float-end">{{ reco.score }}%</span>
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <!-- Barre de score -->
+                    <div class="progress mb-3" style="height: 20px;">
+                        <div class="progress-bar 
+                            {% if reco.score >= 80 %}bg-success
+                            {% elif reco.score >= 60 %}bg-primary
+                            {% elif reco.score >= 40 %}bg-warning
+                            {% else %}bg-danger{% endif %}" 
+                            style="width: {{ reco.score }}%">
+                            <strong>{{ reco.score }}%</strong>
+                        </div>
+                    </div>
+
+                    <!-- Compétences correspondantes -->
+                    <h6>✅ Points forts:</h6>
+                    <ul class="list-group list-group-flush mb-3">
+                        {% for competence in reco.competences_correspondantes|slice:":3" %}
+                        <li class="list-group-item small">{{ competence }}</li>
+                        {% endfor %}
+                    </ul>
+
+                    <!-- Actions -->
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'calculer_adequation_ia' reco.utilisateur.id poste.id %}" 
+                           class="btn btn-outline-primary btn-sm">
+                           <i class="fas fa-chart-line me-1"></i>Voir analyse détaillée
+                        </a>
+                        <a href="{% url 'modifier_utilisateur' reco.utilisateur.id %}" 
+                           class="btn btn-outline-secondary btn-sm">
+                           <i class="fas fa-user me-1"></i>Voir profil
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-warning">
+        <i class="fas fa-exclamation-triangle me-2"></i>
+        Aucune recommandation trouvée pour ce poste. L'IA n'a pas trouvé d'utilisateurs correspondants.
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Validation des opérations</h2>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h4>Opérations en attente de validation</h4>
+    </div>
+    <div class="card-body">
+        {% if operations_a_valider %}
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Personnel</th>
+                            <th>Poste</th>
+                            <th>Score</th>
+                            <th>Date calcul</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for operation in operations_a_valider %}
+                        <tr>
+                            <td>{{ operation.personnel.prenom }} {{ operation.personnel.nom }}</td>
+                            <td>{{ operation.poste.intitule_poste }}</td>
+                            <td>{{ operation.score_adequation }}/100</td>
+                            <td>{{ operation.date_calcul|date:"d/m/Y H:i" }}</td>
+                            <td>
+                                <form method="post" class="d-inline">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="operation_id" value="{{ operation.id }}">
+                                    <button type="submit" name="action" value="valider" class="btn btn-sm btn-success">
+                                        <i class="fas fa-check me-1"></i>Valider
+                                    </button>
+                                    <button type="submit" name="action" value="rejeter" class="btn btn-sm btn-danger">
+                                        <i class="fas fa-times me-1"></i>Rejeter
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-center text-muted">Aucune opération en attente de validation.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
